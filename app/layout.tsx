@@ -14,6 +14,11 @@ const description =
   "Ujjwal Dubey builds AI automation systems and the go-to-market engines that use them. Based in Mumbai, India.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
   title,
   description,
   keywords: [
@@ -26,16 +31,33 @@ export const metadata: Metadata = {
     "Growth",
   ],
   authors: [{ name: "Ujjwal Dubey" }],
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-ud.jpg", type: "image/jpeg" },
+    ],
+    apple: [{ url: "/apple-touch-icon.jpg" }],
+  },
   openGraph: {
     title,
     description,
     type: "website",
     locale: "en_IN",
+    siteName: "Ujjwal Dubey",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Ujjwal Dubey — AI Automation Builder hero",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: ["/og.jpg"],
   },
 };
 
