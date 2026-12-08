@@ -1,34 +1,30 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-inter",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ujjwal Dubey | Jr. Blockchain Developer",
+  title: "Ujjwal Dubey — AI Automation & GTM",
   description:
-    "Cinematic portfolio of Ujjwal Dubey — Web3 & Blockchain developer building on Solana with Rust. Solana. Rust. Web3.",
+    "AI automation systems and GTM engines. Building multi-channel outreach platforms, AI agents, and go-to-market infrastructure.",
   keywords: [
     "Ujjwal Dubey",
-    "Blockchain Developer",
-    "Solana",
-    "Rust",
-    "Web3",
+    "AI Automation",
+    "GTM",
+    "Lead Generation",
+    "AI Agents",
+    "Outreach Systems",
+    "Growth",
   ],
   authors: [{ name: "Ujjwal Dubey" }],
   openGraph: {
-    title: "Ujjwal Dubey | Jr. Blockchain Developer",
-    description: "Building on Solana with Rust. The chain doesn't stop.",
+    title: "Ujjwal Dubey — AI Automation & GTM",
+    description: "AI automation systems and GTM engines. Building multi-channel outreach platforms, AI agents, and go-to-market infrastructure.",
     type: "website",
   },
 };
@@ -41,9 +37,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={inter.variable}
     >
-      <body className="font-sans antialiased noise-overlay grid-bg">
+      <body className="font-sans antialiased bg-white text-gray-900">
         {children}
       </body>
     </html>

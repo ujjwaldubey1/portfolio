@@ -1,49 +1,49 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { TerminalTyping } from "./TerminalTyping";
-import { ScanlineOverlay } from "./ScanlineOverlay";
-
-const ParticleField = dynamic(
-  () => import("@/components/hero/ParticleField").then((m) => m.ParticleField),
-  { ssr: false }
-);
+import { Mail, Linkedin, FileDown } from "lucide-react";
 
 export function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden section-pad pt-28 md:pt-32"
-    >
-      <ParticleField />
-      <ScanlineOverlay />
-
-      <div className="relative z-20 mx-auto grid w-full max-w-6xl gap-10 md:grid-cols-[1.4fr_1fr] md:items-end">
-        <div className="space-y-6">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#f5c97a]/80">
-            Initializing Ujjwal.exe
-          </p>
-          <h1 className="text-balance text-4xl font-semibold leading-tight text-[#f0ede8] md:text-7xl">
-            Web3 in the dark.
-            <span className="block text-[#e05c2a]">Rust at the core.</span>
+    <section id="hero" className="min-h-screen flex items-center justify-center px-6 md:px-12 bg-gradient-to-b from-white to-gray-50">
+      <div className="max-w-4xl w-full text-center space-y-8 py-20">
+        <div className="space-y-4">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-gray-900">
+            Ujjwal Dubey
           </h1>
-          <p className="max-w-xl text-lg text-[#f0ede8]/70">
-            A cinematic developer log of building trustless systems, one
-            Solana program at a time.
+          <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            I build AI automation systems and the go-to-market engines that use them.
           </p>
-          <button
-            type="button"
-            onClick={() =>
-              document
-                .getElementById("journey")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" })
-            }
-            className="font-mono text-sm uppercase tracking-[0.2em] text-[#e05c2a] transition hover:text-[#f5c97a]"
-          >
-            [ Explore Journey ↓ ]
-          </button>
+          <p className="text-base text-gray-500">
+            Mumbai, India
+          </p>
         </div>
-        <TerminalTyping />
+
+        <div className="flex flex-wrap gap-4 justify-center pt-6">
+          <a
+            href="/Ujjwal_Dubey.pdf"
+            download
+            className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium"
+          >
+            <FileDown size={18} />
+            Download Resume
+          </a>
+          <a
+            href="mailto:ujjwal07dubey@gmail.com"
+            className="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+          >
+            <Mail size={18} />
+            Email Me
+          </a>
+          <a
+            href="https://linkedin.com/in/ujjwal-dubey-667909255"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+          >
+            <Linkedin size={18} />
+            LinkedIn
+          </a>
+        </div>
       </div>
     </section>
   );
