@@ -10,39 +10,14 @@ const config: Config = {
     extend: {
       colors: {
         bg: "var(--bg)",
-        text: "var(--text)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        line: "var(--line)",
         accent: "var(--accent)",
-        secondary: "var(--secondary)",
-        highlight: "var(--highlight)",
+        soft: "var(--soft)",
       },
       fontFamily: {
-        sans: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "monospace"],
-      },
-      boxShadow: {
-        glow: "0 0 20px rgba(224, 92, 42, 0.4)",
-        "glow-lg": "0 0 40px rgba(224, 92, 42, 0.5)",
-        amber: "0 0 16px rgba(245, 201, 122, 0.35)",
-      },
-      animation: {
-        flicker: "flicker 4s ease-in-out infinite",
-        pulseRing: "pulseRing 3s ease-out infinite",
-        dash: "dash 3s linear infinite",
-      },
-      keyframes: {
-        flicker: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.97" },
-          "52%": { opacity: "0.92" },
-          "54%": { opacity: "1" },
-        },
-        pulseRing: {
-          "0%": { transform: "scale(0.8)", opacity: "0.6" },
-          "100%": { transform: "scale(2.5)", opacity: "0" },
-        },
-        dash: {
-          to: { strokeDashoffset: "-20" },
-        },
+        sans: ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },

@@ -1,35 +1,41 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
+const title = "Ujjwal Dubey — AI Automation & GTM";
+const description =
+  "Ujjwal Dubey builds AI automation systems and the go-to-market engines that use them. Based in Mumbai, India.";
 
 export const metadata: Metadata = {
-  title: "Ujjwal Dubey | Jr. Blockchain Developer",
-  description:
-    "Cinematic portfolio of Ujjwal Dubey — Web3 & Blockchain developer building on Solana with Rust. Solana. Rust. Web3.",
+  title,
+  description,
   keywords: [
     "Ujjwal Dubey",
-    "Blockchain Developer",
-    "Solana",
-    "Rust",
-    "Web3",
+    "AI Automation",
+    "GTM",
+    "Applied AI",
+    "Forward Deployed Engineer",
+    "Solutions Engineer",
+    "Growth",
   ],
   authors: [{ name: "Ujjwal Dubey" }],
   openGraph: {
-    title: "Ujjwal Dubey | Jr. Blockchain Developer",
-    description: "Building on Solana with Rust. The chain doesn't stop.",
+    title,
+    description,
     type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
   },
 };
 
@@ -39,13 +45,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="font-sans antialiased noise-overlay grid-bg">
-        {children}
-      </body>
+    <html lang="en" className={poppins.variable}>
+      <body className="bg-bg font-sans antialiased text-ink">{children}</body>
     </html>
   );
 }
