@@ -1,30 +1,69 @@
-import { SkillGraph } from "./SkillGraph";
-import { categoryColors, categoryLabels } from "@/lib/skills-data";
+"use client";
 
 export function Skills() {
+  const skillGroups = [
+    {
+      category: "AI & Automation",
+      skills: [
+        "LLM agents",
+        "Prompt engineering",
+        "MCP",
+        "n8n / Make / Zapier",
+        "Python / JS API integrations",
+        "Cursor / Claude Code",
+      ],
+    },
+    {
+      category: "GTM & Growth",
+      skills: [
+        "Outbound systems",
+        "Lead generation",
+        "Multi-channel sequences",
+        "CRM",
+        "Community building",
+        "Partnerships",
+        "SEO",
+      ],
+    },
+    {
+      category: "Development",
+      skills: [
+        "Python",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Solana / Rust",
+        "Smart contracts",
+        "Appwrite",
+      ],
+    },
+  ];
+
   return (
-    <section id="skills" className="section-pad">
-      <div className="mx-auto w-full max-w-6xl space-y-8">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#f5c97a]/80">
-          Tech Stack as a Living System
-        </p>
-        <h2 className="text-4xl font-semibold md:text-6xl">
-          A constellation of execution.
+    <section id="skills" className="py-20 md:py-32 px-6 md:px-12 bg-white">
+      <div className="max-w-4xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-16">
+          Skills
         </h2>
-
-        <ul className="flex flex-wrap gap-4 font-mono text-xs uppercase tracking-wider text-[#f0ede8]/70">
-          {categoryLabels.map((category) => (
-            <li key={category} className="flex items-center gap-2">
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: categoryColors[category] }}
-              />
-              {category}
-            </li>
+        <div className="space-y-10">
+          {skillGroups.map((group, idx) => (
+            <div key={idx}>
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                {group.category}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill, i) => (
+                  <span
+                    key={i}
+                    className="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-lg text-sm font-medium border border-indigo-200"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
-        </ul>
-
-        <SkillGraph />
+        </div>
       </div>
     </section>
   );

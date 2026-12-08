@@ -3,11 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0c0c0c;
-  --text: #f0ede8;
-  --accent: #e05c2a;
-  --secondary: #5a5a5a;
-  --highlight: #f5c97a;
+  --accent: #6366f1;
 }
 
 html {
@@ -18,178 +14,44 @@ html {
   html {
     scroll-behavior: auto;
   }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text);
   overflow-x: hidden;
 }
 
-/* Noise overlay */
-.noise-overlay::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Blockchain grid */
-.grid-bg {
-  background-image:
-    linear-gradient(rgba(224, 92, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(224, 92, 42, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Scanlines */
-.scanlines::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.15) 2px,
-    rgba(0, 0, 0, 0.15) 4px
-  );
-  z-index: 10;
-}
-
-/* Glow text on hover */
-.glow-hover:hover {
-  color: var(--accent);
-  text-shadow: 0 0 12px rgba(224, 92, 42, 0.6);
-}
-
-/* Terminal cursor blink */
-@keyframes blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  51%,
-  100% {
+/* Smooth fade-in animation */
+@keyframes fadeInUp {
+  from {
     opacity: 0;
+    transform: translateY(20px);
   }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    transform: translateY(-50%) scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: translateY(-50%) scale(1.35);
+  to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.cursor-blink::after {
-  content: "▋";
-  color: var(--accent);
-  animation: blink 1s step-end infinite;
-  margin-left: 2px;
-}
-
-/* Section spacing */
-.section-pad {
-  @apply px-6 md:px-12 lg:px-20 py-24 md:py-32;
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--secondary);
-  border-radius: 3px;
+  background: #cbd5e1;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
-}
-
-/* Skills constellation animations */
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(12px, -18px);
-  }
-}
-
-@keyframes nodePulse {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes edgeFlow {
-  to {
-    stroke-dashoffset: -16;
-  }
-}
-
-@keyframes gridDrift {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 48px 48px;
-  }
-}
-
-.skills-orb-drift-a {
-  animation: drift 14s ease-in-out infinite;
-}
-
-.skills-orb-drift-b {
-  animation: drift 18s ease-in-out infinite reverse;
-}
-
-.skills-orb-drift-c {
-  animation: drift 16s ease-in-out infinite;
-  animation-delay: 2s;
-}
-
-.skills-grid-drift {
-  background-image:
-    linear-gradient(rgba(224, 92, 42, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(224, 92, 42, 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
-  animation: gridDrift 20s linear infinite;
-}
-
-.skills-edge-flow {
-  animation: edgeFlow 4s linear infinite;
-}
-
-.case-highlight {
-  border-color: #f5c97a !important;
-  box-shadow: 0 0 24px rgba(245, 201, 122, 0.35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skills-orb-drift-a,
-  .skills-orb-drift-b,
-  .skills-orb-drift-c,
-  .skills-grid-drift,
-  .skills-edge-flow {
-    animation: none !important;
-  }
+  background: #94a3b8;
 }
